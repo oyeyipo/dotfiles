@@ -45,6 +45,8 @@ return { -- Highlight, edit, and navigate code
     ---@param buf integer
     ---@param language string
     local function treesitter_try_attach(buf, language)
+      -- check if the buffer is valid (might not be after install complete)
+      if not vim.api.nvim_buf_is_valid(buf) then return end
       -- check if parser exists and load  it
       if not vim.treesitter.language.add(language) then return end
       -- enables systax hightlighting and other treesitter features
